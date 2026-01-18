@@ -1,8 +1,23 @@
-
 // Sidebar active link logic
-document.querySelectorAll('.sidebar nav a').forEach(a=>{
-  if (a.href === window.location.href) a.classList.add('active');
-});
+const navLinks = document.querySelectorAll('.sidebar nav a');
+const setActiveLink = () => {
+  const currentHash = window.location.hash;
+  navLinks.forEach(link => {
+    const linkHash = link.getAttribute('href');
+    const isHashLink = linkHash.startsWith('#');
+    const isRootLink = linkHash === 'index.html' || linkHash === './index.html';
+
+    link.classList.remove('active');
+    if (isHashLink && currentHash && linkHash === currentHash) {
+      link.classList.add('active');
+    } else if (!currentHash && isRootLink) {
+      link.classList.add('active');
+    }
+  });
+};
+
+setActiveLink();
+window.addEventListener('hashchange', setActiveLink);
 
 // Simple Quiz Engine
 window.Quiz = function(containerSelector, questions){
@@ -12,7 +27,7 @@ window.Quiz = function(containerSelector, questions){
   form.className = 'card';
   const title = document.createElement('div');
   title.className = 'h2';
-  title.textContent = 'Diagnostic Test';
+  title.textContent = 'Test diagnóstico';
   form.appendChild(title);
 
   questions.forEach((q,idx)=>{
@@ -43,7 +58,7 @@ window.Quiz = function(containerSelector, questions){
   const submit = document.createElement('button');
   submit.type = 'button';
   submit.className = 'button quiz-submit';
-  submit.textContent = 'Submit Answers';
+  submit.textContent = 'Enviar respuestas';
   const scoreEl = document.createElement('div');
   scoreEl.className = 'quiz-score';
   submit.addEventListener('click', ()=>{
@@ -52,7 +67,7 @@ window.Quiz = function(containerSelector, questions){
       const checked = form.querySelector(`input[name="q${idx}"]:checked`);
       if (checked && checked.value === q.answer) score++;
     });
-    scoreEl.textContent = `Score: ${score}/${questions.length}`;
+    scoreEl.textContent = `Puntuación: ${score}/${questions.length}`;
     window.scrollTo({top:0,behavior:'smooth'});
   });
   form.appendChild(submit);
