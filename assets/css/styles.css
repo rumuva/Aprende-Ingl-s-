@@ -46,3 +46,7 @@ code,pre{background:#111827; color:#e5e7eb; padding:12px;border-radius:10px;over
   .button{display:none}
   .card{box-shadow:none;border:1px solid #e5e7eb}
 }
+
+/* Enlace de salto para navegacion con teclado (solo visible al recibir foco) */
+.skip-link{position:absolute;left:-999px;top:0;z-index:100;background:#0f4c81;color:#fff;padding:10px 14px;border-radius:0 0 10px 0}
+.skip-link:focus{left:0}

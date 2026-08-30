@@ -1,34 +1,49 @@
+# Curso de Inglés B2 — Aprende Inglés
 
-# Curso_B2 – Publicación en GitHub Pages
+Curso web estático de inglés B2 (MCER) creado por **Rubén Muñoz**. HTML, CSS y JavaScript puros: sin dependencias, sin proceso de build y pensado para GitHub Pages.
 
-Este paquete está listo para subirlo a **GitHub Pages** como un sitio web estático.
-
-## Pasos rápidos
-1. Crea un repositorio en GitHub llamado, por ejemplo, `curso-b2`.
-2. Sube **todo el contenido** de esta carpeta al repositorio (incluyendo `index.html`, `modulo1`, `modulo2` y `assets`).
-3. Ve a **Settings → Pages** y selecciona:
-   - Source: **Deploy from a branch**
-   - Branch: **main** y carpeta **/(root)**
-4. Guarda. La web estará disponible en unos segundos/minutos en la URL que te indica GitHub.
+> Historial: paquete original generado el 2025-08-08 (proyecto "Curso_B2"). Rediseño de estructura, rutas y accesibilidad iniciado el 2026-08-30 en la rama `rediseño-web`.
 
 ## Estructura
-- `index.html` → Portada del curso con menú lateral.
-- `modulo1/` → Introducción + Test diagnóstico con listening (incluye transcript para repaso).
-- `modulo2/` → Gramática B2 con ejemplos, audios (TTS del navegador) y ejercicios.
-- `assets/` → CSS, JS, imágenes, audios/vídeos (placeholders).
 
-## Audios y vídeo
-- La página integra **voz nativa británica** mediante el **Web Speech API** del navegador (no requiere MP3).
-- Los botones **Play (en-GB)** leen en voz alta con un acento británico si el navegador lo soporta.
-- Si quieres sustituir por MP3 propios, coloca los archivos en `assets/audio/` y cambia las etiquetas `<audio>` en las páginas.
+- `index.html` — Portada del curso con menú lateral.
+- `modulo1/` — Introducción + test diagnóstico con listening (Web Speech API) y transcript para repaso.
+- `modulo2/` — Gramática B2 con ejemplos bilingües, audios TTS del navegador y ejercicios.
+- `assets/css/` — Hoja de estilos (`styles.css`).
+- `assets/js/` — `app.js` (enlace activo del menú y voz TTS). En fases siguientes: motor de quiz y datos de preguntas.
+- `assets/img/` — Logotipo (`logo.svg`).
+- `assets/audio/` — Efectos de sonido (`beep.wav`, feedback del quiz).
+- `404.html` — Página de error para GitHub Pages.
+- `.nojekyll` — Desactiva el procesado Jekyll en Pages (sitio 100 % estático).
 
-## Exportar a PDF
-Cada página incluye estilos de impresión. Pulsa **Ctrl/Cmd + P** y elige **Guardar como PDF**.
+## Ejecutar en local
+
+Abre `index.html` en un navegador moderno o sirve la carpeta con cualquier servidor estático:
+
+```bash
+python -m http.server 8080
+# o
+npx serve .
+```
+
+Visita la URL que indique el servidor (por ejemplo `http://localhost:8080`).
+
+## Publicar (GitHub Pages)
+
+1. En el repositorio: **Settings → Pages**.
+2. Source: **Deploy from a branch**.
+3. Branch: **main**, carpeta **/(root)**. Guardar.
+
+Todas las rutas del sitio son relativas, así que funciona igual en local y en la subruta del proyecto: `https://rumuva.github.io/Aprende-Ingl-s-/`.
+
+## Accesibilidad
+
+- Enlace de salto al contenido, estado activo con `aria-current` y textos alternativos descriptivos.
+- El TTS usa la voz del navegador (preferencia en-GB) y puede detenerse; los controles indican su acción con texto.
+- Estilos de impresión para exportar cualquier página a PDF con Ctrl/Cmd + P.
 
 ## Autor y branding
-- Autor: **Rubén Muñoz**
-- Paleta: azul/blanco profesional.
-- Logotipo editable en `assets/img/logo.svg`.
 
----
-Generado el 2025-08-08.
+- Autor: **Rubén Muñoz**
+- Paleta: azul/blanco profesional (`#0f4c81`).
+- Logotipo editable en `assets/img/logo.svg`.
