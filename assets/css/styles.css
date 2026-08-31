@@ -15,15 +15,16 @@ a:hover{text-decoration:underline}
 .layout{display:flex;min-height:100vh}
 .sidebar{width:280px;background:var(--brand);color:white;padding:24px;position:sticky;top:0;align-self:flex-start}
 .sidebar .logo{display:flex;align-items:center;gap:12px;margin-bottom:24px}
-.sidebar nav a{display:block;color:white;padding:10px 12px;border-radius:10px;margin-bottom:6px;font-weight:bold}
-.sidebar nav a.active,.sidebar nav a:hover{background:rgba(255,255,255,0.15)}
+.sidebar nav a{display:block;color:white;padding:12px;border-radius:10px;margin-bottom:6px;font-weight:bold}
+.sidebar nav a:hover{background:rgba(0,0,0,.22)}
+.sidebar nav a.active{background:rgba(0,0,0,.25)}
 
 .content{flex:1;padding:28px;max-width:1100px;margin:0 auto}
 .card{background:var(--card);padding:20px;border-radius:16px;box-shadow:0 1px 4px rgba(0,0,0,0.06);margin-bottom:18px}
-.h1{font-size:28px;margin:0 0 12px 0;color:var(--brand);}
-.h2{font-size:22px;margin:16px 0 8px 0;color:var(--accent);}
+.h1{font-size:clamp(24px, 2.2vw + 12px, 28px);margin:0 0 12px 0;color:var(--brand);}
+.h2{font-size:clamp(18px, 1.6vw + 12px, 22px);margin:16px 0 8px 0;color:var(--accent);}
 .badge{display:inline-block;background:var(--brand);color:white;padding:4px 10px;border-radius:999px;font-size:12px;margin-right:6px}
-.button{display:inline-block;padding:10px 14px;border-radius:12px;border:1px solid var(--brand);}
+.button{display:inline-block;padding:10px 14px;min-height:44px;border-radius:12px;border:1px solid var(--brand);}
 .button:hover{background:var(--brand);color:white;text-decoration:none}
 
 .audio-controls{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
@@ -45,6 +46,31 @@ code,pre{background:#111827; color:#e5e7eb; padding:12px;border-radius:10px;over
   .content{max-width:100%;padding:0}
   .button{display:none}
   .card{box-shadow:none;border:1px solid #e5e7eb}
+  .skip-link,.audio-controls{display:none}
+}
+
+/* Accesibilidad: foco visible para navegacion con teclado */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #ffd75f;outline-offset:2px}
+.sidebar nav a:focus-visible{outline-color:#ffffff}
+
+/* Movimiento reducido (preferencias del sistema) */
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+}
+
+/* Responsive: cabecera superior en pantallas estrechas (sin JavaScript) */
+@media (max-width:860px){
+  .layout{display:block}
+  .sidebar{position:static;width:auto;padding:16px}
+  .sidebar .logo{margin-bottom:12px}
+  .sidebar nav{display:flex;flex-wrap:wrap;gap:8px}
+  .sidebar nav a{display:inline-block;padding:10px 14px;margin-bottom:0;border-radius:999px;background:rgba(255,255,255,.12)}
+  .sidebar nav a.active{background:rgba(0,0,0,.28)}
+  .sidebar nav a:hover{background:rgba(0,0,0,.22)}
+  .content{padding:16px;max-width:100%}
+  .card{padding:16px}
+  .button{display:block;width:100%;text-align:center;margin-bottom:8px}
 }
 
 /* Enlace de salto para navegacion con teclado (solo visible al recibir foco) */
