@@ -11,6 +11,7 @@
 html,body{margin:0;padding:0;font-family:Arial, Helvetica, sans-serif;color:var(--text);background:var(--bg);}
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
+main p a:not(.button),main li a:not(.button){text-decoration:underline}
 
 .layout{display:flex;min-height:100vh}
 .sidebar{width:280px;background:var(--brand);color:white;padding:24px;position:sticky;top:0;align-self:flex-start}
@@ -83,6 +84,13 @@ fieldset.quiz-question legend{font-weight:bold;padding:0 6px}
 .quiz-tts-notice{margin:6px 0;color:var(--muted)}
 .quiz-retry{margin-left:8px}
 .quiz-score:focus{outline:none}
+
+/* Navegacion entre paginas, migas y botones de escucha (Fase 4) */
+.breadcrumb{font-size:13px;color:var(--muted);margin:0 0 14px}
+.breadcrumb a{color:var(--accent);text-decoration:underline}
+.paginacion{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;margin:24px 0}
+.say{min-width:44px;min-height:44px;padding:6px 12px;border:1px solid var(--brand);border-radius:10px;background:#fff;color:var(--text);cursor:pointer;font-weight:bold}
+.say:hover{background:var(--brand);color:#fff}
 
 /* Enlace de salto para navegacion con teclado (solo visible al recibir foco) */
 .skip-link{position:absolute;left:-999px;top:0;z-index:100;background:#0f4c81;color:#fff;padding:10px 14px;border-radius:0 0 10px 0}

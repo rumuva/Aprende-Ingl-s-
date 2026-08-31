@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Curso B2 - Ejercicios · Módulo 2</title>
+  <meta name="description" content="Ejercicios interactivos del Módulo 2 del curso de inglés B2: condicionales, pasiva, estilo indirecto, modales de deducción y conectores."/>
+  <link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml"/>
+  <link rel="stylesheet" href="../assets/css/styles.css"/>
+  <script defer src="../assets/js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <div class="layout">
+    
+    <aside class="sidebar">
+      <div class="logo">
+        <img src="../assets/img/logo.svg" alt="Logotipo del curso de inglés B2" style="height:48px"/>
+      </div>
+      <nav aria-label="Navegación principal">
+        <a href="../index.html"><span aria-hidden="true">🏠</span> Inicio</a>
+        <a href="../modulo1/index.html"><span aria-hidden="true">📘</span> Módulo 1 · Intro + Test</a>
+        <a href="../modulo2/index.html" class="active" aria-current="page"><span aria-hidden="true">📘</span> Módulo 2 · Gramática</a>
+      </nav>
+      <div style="margin-top:24px;font-size:12px;opacity:.9">
+        <div class="badge">B2</div> Curso de Inglés · Rubén Muñoz
+      </div>
+    </aside>
+    
+    <main class="content" id="contenido">
+      <nav class="breadcrumb" aria-label="Miga de pan"><a href="../index.html">Inicio</a> <span aria-hidden="true">/</span> <a href="index.html">Módulo 2</a> <span aria-hidden="true">/</span> Ejercicios</nav>
+      
+<div class="card">
+  <div class="h1">Ejercicios · Módulo 2</div>
+  <p>Diez preguntas que cubren las cinco unidades del módulo. En cada una puedes escuchar la frase con la voz del navegador (en-GB), elegir tu respuesta y, al enviar, revisar la solución de todas. Si quieres reintentarlo, tendrás un botón al terminar.</p>
+  <p><span class="badge">Consejo</span> Si fallas una, vuelve a la <a href="index.html">teoría de la unidad</a> y repasa los ejemplos antes de reintentarlo.</p>
+</div>
+
+<div id="quiz-ejercicios">
+  <noscript><p>Los ejercicios interactivos necesitan JavaScript. Puedes seguir el curso sin ellos y repasar con el material imprimible (Ctrl/Cmd + P).</p></noscript>
+</div>
+<script src="../assets/js/data/quiz-modulo2.js"></script>
+<script src="../assets/js/quiz.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    window.Quiz('#quiz-ejercicios', window.QUIZ_DATA.modulo2, { title: 'Ejercicios · 10 preguntas', id: 'modulo2ejercicios' });
+  });
+</script>
+
+<nav class="paginacion" aria-label="Navegación entre páginas">
+  <a class="button" href="index.html">« Teoría del Módulo 2</a>
+  <a class="button" href="../index.html">Portada »</a>
+</nav>
+
+      <div class="footer">© 2025 Rubén Muñoz · Curso B2 · Generado para GitHub Pages</div>
+    </main>
+  </div>
+</body>
+</html>

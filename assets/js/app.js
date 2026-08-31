@@ -71,3 +71,9 @@ window.setSpeechRate = function (rate) {
 window.speakStop = function () {
   if (tts.supported) speechSynthesis.cancel();
 };
+
+// Botones con data-say: leen el texto indicado con la voz en-GB.
+document.addEventListener('click', e => {
+  const btn = e.target.closest('[data-say]');
+  if (btn && window.speak) window.speak(btn.dataset.say, 'en-GB');
+});
