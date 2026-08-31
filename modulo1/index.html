@@ -57,8 +57,17 @@
 
 <div class="card">
   <div class="h2">El test diagnóstico</div>
-  <p>El test incluye 10 preguntas de gramática y vocabulario, cada una con su audio escuchable desde el navegador (voz británica en-GB), transcript para repasar después de responder y puntuación automática con revisión de las soluciones.</p>
-  <p><span class="badge">En construcción</span> El test interactivo se conecta en la fase 3 del rediseño de esta web. La estructura de esta página ya es la definitiva.</p>
+  <p>El test incluye 10 preguntas de gramática, vocabulario y comprensión oral. Pulsa <strong>Escuchar</strong> en cada pregunta para oír la frase en inglés (voz en-GB), elige tu respuesta y, al enviar, verás la puntuación y la solución de cada una. Puedes repetir el test cuantas veces quieras.</p>
+  <div id="quiz-diagnostico">
+    <noscript><p>El test interactivo necesita JavaScript. Puedes seguir el curso sin él y repasar con el material imprimible (Ctrl/Cmd + P).</p></noscript>
+  </div>
+  <script src="../assets/js/data/quiz-modulo1.js"></script>
+  <script src="../assets/js/quiz.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      window.Quiz('#quiz-diagnostico', window.QUIZ_DATA.modulo1, { title: 'Test diagnóstico · 10 preguntas', id: 'modulo1' });
+    });
+  </script>
 </div>
 
 <p>
